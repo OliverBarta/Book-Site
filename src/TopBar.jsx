@@ -76,15 +76,27 @@ function TopBar() {
     const handleUsernameDone = async () => {
         if (!usernameInput.trim()) return;
 
+        // updates username in auth
         const { error } = await supabase.auth.updateUser({
             data: { username: usernameInput.trim() }
         });
+
+        // updates username 'profiles' table
+        const { error2 } = await supabase
+            .from('profiles')
+            .update({ username: usernameInput.trim() })
+            .eq('id', session.user.id);
 
         if (!error) {
             setEditingUsername(false);
         } else {
             console.error("Error updating username: ", error.message);
         }
+
+        if (error2) {
+            console.error("Error updating username in profiles table: ", error2.message);
+        }
+
     };
 
     return (
