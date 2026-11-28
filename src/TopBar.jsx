@@ -81,7 +81,7 @@ function TopBar() {
             data: { username: usernameInput.trim() }
         });
 
-        // updates username 'profiles' table
+        // updates username in 'profiles' table
         const { error2 } = await supabase
             .from('profiles')
             .update({ username: usernameInput.trim() })
