@@ -3,6 +3,7 @@ import { supabase } from './supabaseClient';
 import { useNavigate } from 'react-router-dom';
 import ChapterSelector from './ChapterSelector';
 import FontSizeMenu from './FontSizeMenu';
+import DownloadChapterButton from './DownloadChapterButton';
 import './ChapterView.css';
 import { openDB } from 'idb';
 
@@ -208,7 +209,9 @@ function ChapterView({ title, bookId, chapterNum, session }) {
 
     return (
         <div>
-            <div className='fontMenuRow' style={{ display: 'flex', justifyContent: 'flex-end', paddingRight: "15px" }}>
+            <div className='fontMenuRow' style={{ display: 'flex', justifyContent: 'flex-end', paddingRight: "15px", paddingLeft: "15px" }}>
+                <DownloadChapterButton bookId={bookId} chapterNum={chapterNum}/>
+                <div style={{ marginRight: "auto"}}></div>
                 <FontSizeMenu />
             </div>
             <div className='chapterSelectRow'>
