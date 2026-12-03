@@ -1,8 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 
-// Pulling keys securely from your frontend .env file
+// Publishable key is public by design; data is protected by RLS policies
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const supabasePublishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+export const supabase = createClient(supabaseUrl, supabasePublishableKey);
 
