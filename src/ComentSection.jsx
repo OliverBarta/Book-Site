@@ -40,6 +40,7 @@ function CommentSection({ bookId, chapterNum, session }) {
                 const map = {};
                 reactions.forEach((r) => { map[r.comment_id] = r.reaction; });
                 setUserReactions(map);
+                console.log("Reactions: ", map)
             }
         }
 
@@ -246,7 +247,7 @@ function CommentSection({ bookId, chapterNum, session }) {
                                                     width="18" 
                                                     height="18" 
                                                     viewBox="0 0 24 24" 
-                                                    fill="none" 
+                                                    fill={userReactions[comment.id] === 'like' ? "currentColor" : "none"}
                                                     stroke="currentColor" 
                                                     strokeWidth="2" 
                                                     strokeLinecap="round" 
@@ -267,7 +268,7 @@ function CommentSection({ bookId, chapterNum, session }) {
                                                     width="18"
                                                     height="18"
                                                     viewBox="0 0 24 22" 
-                                                    fill="none" 
+                                                    fill={userReactions[comment.id] === 'dislike' ? "currentColor" : "none"}
                                                     stroke="currentColor" 
                                                     strokeWidth="2" 
                                                     strokeLinecap="round" 
